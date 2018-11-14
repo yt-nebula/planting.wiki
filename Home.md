@@ -236,3 +236,24 @@
 | 返回字段 | 类型 | 说明 |
 | --- | --- | --- |
 | result | bool | 返回是否执行成功 |
+
+**9\. planting.operations.command**
+###### 接口功能
+> 远程传输文件
+
+###### 请求参数
+
+| 参数 | 类型 | 必选 | 说明 |
+| --- | --- | --- | --- |
+| hosts | dict | true | 主机信息 |
+| -- ip | string | true | 主机地址 |
+| -- password| string | false | 密码 |
+| -- name| string | false | 用户名 |
+| command | string | true | 可执行bash指令 |
+
+
+###### 返回字段
+
+| 返回字段 | 类型 | 说明 |
+| --- | --- | --- |
+| result | bool | 返回是否执行成功 |
