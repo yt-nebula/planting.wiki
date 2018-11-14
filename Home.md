@@ -239,7 +239,7 @@
 
 **9\. planting.operations.command**
 ###### 接口功能
-> 远程传输文件
+> 执行bash指令
 
 ###### 请求参数
 
