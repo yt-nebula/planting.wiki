@@ -1,6 +1,17 @@
 ## Planting Base API
-### Planting.network
-**1\. planting.network.process**
+### Machine类
+###### 类描述
+> 定义机器
+
+###### 构造参数
+
+| 参数 | 类型 | 必选 | 说明 |
+| ip | string | true | 主机地址 |
+| user| string | false | 用户名 |
+| password| string | false | 密码 |
+
+### Machine.network
+**1\. Machine.network.process**
 ###### 接口功能
 > 获取指定进程状态
 
