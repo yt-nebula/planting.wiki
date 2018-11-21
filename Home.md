@@ -297,7 +297,7 @@
 
 **15\. Machine.operations.remote_pip**
 ###### feature
-> yaml config
+> install package
 
 ###### request
 
