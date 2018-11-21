@@ -177,7 +177,7 @@
 
 ###### request
 
-| 参数 | 类型 | 必选 | 说明 |
+| field | type | required | description |
 | --- | --- | --- | --- |
 | path | string | true | file path |
 | regexp | string | true | regular expression |
@@ -196,7 +196,7 @@
 
 ###### request
 
-| 参数 | 类型 | 必选 | 说明 |
+| field | type | required | description |
 | --- | --- | --- | --- |
 | tasks | dict | true | task list |
 
