@@ -206,3 +206,107 @@
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
+
+**10\. Machine.operations.remote_copy**
+###### feature
+> copy files from remote machine to remote machine
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| machine A | string | true | machine A |
+| machine B | string | true | machine B |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**11\. Machine.operations.kill_port**
+###### feature
+> kill port
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| port | int | true | port |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**12\. Machine.operations.kill_process**
+###### feature
+> kill process
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| process | int | true | process |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**13\. Machine.operations.json_config**
+###### feature
+> json config
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| path | string | true | process |
+| key | string | true | process |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**14\. Machine.operations.yaml_config**
+###### feature
+> yaml config
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| path | string | true | process |
+| key | string | true | process |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**15\. Machine.operations.remote_pip**
+###### feature
+> yaml config
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| package | string | true | process |
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
