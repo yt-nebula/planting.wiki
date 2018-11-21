@@ -1,270 +1,208 @@
 ## Planting Base API
-### Machine类
-###### 类描述
-> 定义机器
+### Class Machine
+###### Description
+> define the machine which you use
 
-###### 构造参数
+###### init
 
-| 参数 | 类型 | 必选 | 说明 |
-| ip | string | true | 主机地址 |
-| user| string | false | 用户名 |
-| password| string | false | 密码 |
+| parameter | type | required | description |
+| --- | --- | --- | --- |
+| ip | string | true | host address |
+| user| string | false | user name |
+| password| string | false |  |
 
 ### Machine.network
 **1\. Machine.network.process**
-###### 接口功能
-> 获取指定进程状态
+###### Feature
+> get status of processes
 
-###### 请求参数
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| process | list | true | process list |
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+| status | dict | processes status |
+
+**2\. Machine.network.port**
+###### feature
+> get status of port
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| port | list | true | port number list |
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+| status | dict | ports status |
+
+### Machine.operations
+**1\. Machine.operations.download**
+###### feature
+> download file
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| src | string | true | file source |
+| dest | string | true | file destination |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**2\. Machine.operations.unarchiver**
+###### feature
+> unarchiver
+
+###### request
+
+| parameter | type | required | description |
+| --- | --- | --- | --- |
+| src | string | true | source |
+| dest | string | true | destination |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**3\. Machine.operations.move**
+###### feature
+> move file
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| src | string | true | source |
+| dest | string | true | destination |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**4\. Machine.operations.remove**
+###### feature
+> remove file
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| src | string | true | source |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**5\. Machine.operations.create**
+###### feature
+> create file or directory
+
+###### request
+
+| parameter | type | required | description |
+| --- | --- | --- | --- |
+| path | string | true | location of created file or directory |
+| state | ='dir'/'file' | true | create file or directory |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**6\. Machine.operations.shell**
+###### feature
+> execute .sh file
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| path | string | true | .sh file path |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**7\. Machine.operations.config**
+###### feature
+> modify config file
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| path | string | true | config file path |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+| src | json | config file |
+
+**8\. Machine.operations.lineinfile**
+###### feature
+> ensures a particular line is in a file, or replace an existing line using a back-referenced regular expression 
+
+###### request
 
 | 参数 | 类型 | 必选 | 说明 |
 | --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| process | list | true | 查询进程列表 |
+| path | string | true | file path |
+| regexp | string | true | regular expression |
+| line | string | true | line to insert/replace into the file |
 
-###### 返回字段
 
-| 返回字段 | 类型 | 说明 |
+###### return
+
+| field | type | description |
 | --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-| state | dict | 返回各进程状态 |
+| result | bool | execution status |
 
-**2\. planting.network.port**
-###### 接口功能
-> 获取指定端口状态
+**9\. Machine.operations.command**
+###### feature
+> execute ansible raw command
 
-###### 请求参数
+###### request
 
 | 参数 | 类型 | 必选 | 说明 |
 | --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true |  |
-| -- password| string | false |  |
-| -- name| string | false |  |
-| port | list | true | 查询端口号列表 |
+| tasks | dict | true | task list |
 
-###### 返回字段
 
-| 返回字段 | 类型 | 说明 |
+###### return
+
+| field | type | description |
 | --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-| state | dict | 返回各端口状态 |
-
-### Planting.operations
-**1\. planting.operations.download**
-###### 接口功能
-> 下载文件
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| src | string | true | 下载文件所在地址 |
-| workspace | string | true | 目标地址 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-
-**2\. planting.operations.unarchiver**
-###### 接口功能
-> 解压文件
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| target | string | true | 压缩包所在地址 |
-| workspace | string | true | 解压目标地址 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-
-**3\. planting.operations.move**
-###### 接口功能
-> 移动文件
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| target | string | true | 文件所在地址 |
-| workspace | string | true | 文件目标地址 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-
-**4\. planting.operations.remove**
-###### 接口功能
-> 删除文件
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| target | string | true | 文件所在地址 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-
-**5\. planting.operations.createfile**
-###### 接口功能
-> 创建文件
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| file | string | true | 文件名 |
-| workspace | string | true | 创建位置 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-
-**6\. planting.operations.createdir**
-###### 接口功能
-> 创建文件夹
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| dir | string | true | 文件夹名 |
-| workspace | string | true | 创建位置 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-
-**7\. planting.operations.shell**
-###### 接口功能
-> 执行脚本文件
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| path | string | true | 可执行文件地址 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-**7\. planting.operations.config**
-###### 接口功能
-> 修改远程config文件
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| path | string | true | 可执行文件地址 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-| src | json | 返回远程可修改的config文件 |
-**8\. planting.operations.rsync**
-###### 接口功能
-> 远程传输文件
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| local | string | true | 本地文件地址 |
-| remote | string | true | 远程传输地址 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
-
-**9\. planting.operations.command**
-###### 接口功能
-> 执行bash指令
-
-###### 请求参数
-
-| 参数 | 类型 | 必选 | 说明 |
-| --- | --- | --- | --- |
-| hosts | dict | true | 主机信息 |
-| -- ip | string | true | 主机地址 |
-| -- password| string | false | 密码 |
-| -- name| string | false | 用户名 |
-| command | string | true | 可执行bash指令 |
-
-
-###### 返回字段
-
-| 返回字段 | 类型 | 说明 |
-| --- | --- | --- |
-| result | bool | 返回是否执行成功 |
+| result | bool | execution status |
