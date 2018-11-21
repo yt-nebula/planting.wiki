@@ -9,7 +9,7 @@
 | --- | --- | --- | --- |
 | ip | string | true | host address |
 | user| string | false | user name |
-| password| string | false |  |
+| password| string | false | password |
 
 ### Machine.network
 **1\. Machine.network.process**
