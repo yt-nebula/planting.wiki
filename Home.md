@@ -171,26 +171,8 @@
 | result | bool | execution status |
 | src | json | config file |
 
-**8\. Machine.operations.lineinfile**
-###### feature
-> ensures a particular line is in a file, or replace an existing line using a back-referenced regular expression 
 
-###### request
-
-| field | type | required | description |
-| --- | --- | --- | --- |
-| path | string | true | file path |
-| regexp | string | true | regular expression |
-| line | string | true | line to insert/replace into the file |
-
-
-###### return
-
-| field | type | description |
-| --- | --- | --- |
-| result | bool | execution status |
-
-**9\. Machine.operations.command**
+**8\. Machine.operations.command**
 ###### feature
 > execute ansible raw command
 
@@ -207,7 +189,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**10\. Machine.operations.remote_copy**
+**9\. Machine.operations.remote_copy**
 ###### feature
 > copy files from remote machine to remote machine
 
@@ -225,7 +207,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**11\. Machine.operations.kill_port**
+**10\. Machine.operations.kill_port**
 ###### feature
 > kill port
 
@@ -242,7 +224,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**12\. Machine.operations.kill_process**
+**11\. Machine.operations.kill_process**
 ###### feature
 > kill process
 
@@ -259,7 +241,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**13\. Machine.operations.json_config**
+**12\. Machine.operations.json_config**
 ###### feature
 > json config
 
@@ -277,7 +259,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**14\. Machine.operations.yaml_config**
+**13\. Machine.operations.yaml_config**
 ###### feature
 > yaml config
 
@@ -295,7 +277,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**15\. Machine.operations.remote_pip**
+**14\. Machine.operations.remote_pip**
 ###### feature
 > install package
 
