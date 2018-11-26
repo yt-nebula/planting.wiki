@@ -20,14 +20,14 @@
 
 | field | type | required | description |
 | --- | --- | --- | --- |
-| process | list | true | process list |
+| process | str | true | process |
+| state | str | true | process state='restarted','started','stopped' |
 
 ###### return
 
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
-| status | dict | processes status |
 
 **2\. Machine.network.port**
 ###### feature
