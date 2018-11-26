@@ -224,24 +224,13 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**11\. Machine.operations.kill_process**
-###### feature
-> kill process
-
-###### request
-
-| field | type | required | description |
-| --- | --- | --- | --- |
-| process | int | true | process |
-
-
 ###### return
 
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
 
-**12\. Machine.operations.json_config**
+**11\. Machine.operations.json_config**
 ###### feature
 > json config
 
@@ -259,7 +248,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**13\. Machine.operations.yaml_config**
+**12\. Machine.operations.yaml_config**
 ###### feature
 > yaml config
 
@@ -277,7 +266,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**14\. Machine.operations.pip**
+**13\. Machine.operations.pip**
 ###### feature
 > install package
 
