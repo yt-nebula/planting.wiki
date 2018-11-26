@@ -277,7 +277,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**14\. Machine.operations.remote_pip**
+**14\. Machine.operations.pip**
 ###### feature
 > install package
 
@@ -285,7 +285,7 @@
 
 | field | type | required | description |
 | --- | --- | --- | --- |
-| package | string | true | process |
+| package | string | true | package name |
 
 ###### return
 
