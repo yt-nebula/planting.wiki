@@ -189,16 +189,16 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**9\. Machine.operations.remote_copy**
+**9\. Machine.operations.copy**
 ###### feature
-> copy files from remote machine to remote machine
+> copy files from local machine to remote machine
 
 ###### request
 
 | field | type | required | description |
 | --- | --- | --- | --- |
-| machine A | string | true | machine A |
-| machine B | string | true | machine B |
+| src | string | true | local path|
+| dest | string | true | remote path |
 
 
 ###### return
@@ -207,7 +207,25 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**10\. Machine.operations.kill_port**
+**10\. Machine.operations.fetch**
+###### feature
+> copy files from remote machine to local machine
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| src | string | true | remote path|
+| dest | string | true | local path |
+
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+**11\. Machine.operations.kill_port**
 ###### feature
 > kill port
 
@@ -224,13 +242,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-###### return
-
-| field | type | description |
-| --- | --- | --- |
-| result | bool | execution status |
-
-**11\. Machine.operations.json_config**
+**12\. Machine.operations.json_config**
 ###### feature
 > json config
 
@@ -248,7 +260,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**12\. Machine.operations.yaml_config**
+**13\. Machine.operations.yaml_config**
 ###### feature
 > yaml config
 
@@ -266,7 +278,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**13\. Machine.operations.pip**
+**14\. Machine.operations.pip**
 ###### feature
 > install package
 
