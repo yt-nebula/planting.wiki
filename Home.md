@@ -14,7 +14,7 @@
 ### Machine.network
 **1\. Machine.network.process**
 ###### Feature
-> get status of processes
+> restart, start or stop processes
 
 ###### request
 
