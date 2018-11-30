@@ -127,7 +127,7 @@
 | parameter | type | required | description |
 | --- | --- | --- | --- |
 | path | string | true | location of created file or directory |
-| state | ='dir'/'file' | true | create file or directory |
+| state | str | true | create file when state = ‘file’，create directory when state = ‘dir’ |
 
 
 ###### return
