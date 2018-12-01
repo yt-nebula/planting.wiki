@@ -8,8 +8,9 @@
 | parameter | type | required | description |
 | --- | --- | --- | --- |
 | ip | string | true | host address |
-| user| string | false | user name |
-| password| string | false | password |
+| user| string | true | user name |
+| password| string | true | password |
+| python | string | false | python env |
 
 ### Machine.network
 **1\. Machine.network.process**
