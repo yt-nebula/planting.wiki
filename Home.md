@@ -10,10 +10,9 @@
 | ip | string | true | host address |
 | user| string | true | user name |
 | password| string | true | password |
-| python | string | false | python env |
 
 ### Machine.network
-**1\. Machine.network.process**
+**1\. Machine.process**
 ###### Feature
 > restart, start or stop processes
 
@@ -30,22 +29,22 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**2\. Machine.network.port**
-###### feature
-> get status of port
+**2\. Machine.wait_for**
+###### Feature
+> wait for port to started, stopped, restarted
 
 ###### request
 
 | field | type | required | description |
 | --- | --- | --- | --- |
-| port | list | true | port number list |
+| port | str | true | port |
+| state | str | true | port state='restarted','started','stopped' |
 
 ###### return
 
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
-| status | dict | ports status |
 
 ### Machine.operations
 **1\. Machine.operations.download**
@@ -154,43 +153,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**7\. Machine.operations.config**
-###### feature
-> modify config file
-
-###### request
-
-| field | type | required | description |
-| --- | --- | --- | --- |
-| path | string | true | config file path |
-
-
-###### return
-
-| field | type | description |
-| --- | --- | --- |
-| result | bool | execution status |
-| src | json | config file |
-
-
-**8\. Machine.operations.command**
-###### feature
-> execute ansible raw command
-
-###### request
-
-| field | type | required | description |
-| --- | --- | --- | --- |
-| tasks | dict | true | task list |
-
-
-###### return
-
-| field | type | description |
-| --- | --- | --- |
-| result | bool | execution status |
-
-**9\. Machine.operations.copy**
+**7\. Machine.operations.copy**
 ###### feature
 > copy files from local machine to remote machine
 
@@ -208,7 +171,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**10\. Machine.operations.fetch**
+**8\. Machine.operations.fetch**
 ###### feature
 > copy files from remote machine to local machine
 
@@ -226,60 +189,7 @@
 | --- | --- | --- |
 | result | bool | execution status |
 
-**11\. Machine.operations.kill_port**
-###### feature
-> kill port
-
-###### request
-
-| field | type | required | description |
-| --- | --- | --- | --- |
-| port | int | true | port |
-
-
-###### return
-
-| field | type | description |
-| --- | --- | --- |
-| result | bool | execution status |
-
-**12\. Machine.operations.json_config**
-###### feature
-> json config
-
-###### request
-
-| field | type | required | description |
-| --- | --- | --- | --- |
-| path | string | true | process |
-| key | string | true | process |
-
-
-###### return
-
-| field | type | description |
-| --- | --- | --- |
-| result | bool | execution status |
-
-**13\. Machine.operations.yaml_config**
-###### feature
-> yaml config
-
-###### request
-
-| field | type | required | description |
-| --- | --- | --- | --- |
-| path | string | true | process |
-| key | string | true | process |
-
-
-###### return
-
-| field | type | description |
-| --- | --- | --- |
-| result | bool | execution status |
-
-**14\. Machine.operations.pip**
+**9\. Machine.operations.pip**
 ###### feature
 > install package
 
