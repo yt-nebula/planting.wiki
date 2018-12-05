@@ -34,6 +34,12 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | --- | --- | --- |
 | result | bool | execution status |
 
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.process(process='nginx', state='started')
+```
+
 **2\. Machine.wait_for**
 ###### Feature
 > wait for port to started, stopped, restarted
@@ -44,6 +50,7 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | --- | --- | --- | --- |
 | port | str | true | port |
 | state | str | true | port state='restarted','started','stopped' |
+| timeout | int | true | time of timeout (seconds)|
 
 ###### return
 
@@ -51,8 +58,14 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | --- | --- | --- |
 | result | bool | execution status |
 
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.wait_for(port='22', state='started', timeout=10)
+```
+
 ### Machine.operations
-**1\. Machine.operations.download**
+**1\. Machine.download**
 ###### feature
 > download file
 
@@ -60,7 +73,7 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 
 | field | type | required | description |
 | --- | --- | --- | --- |
-| src | string | true | file source |
+| url | string | true | file source |
 | dest | string | true | file destination |
 
 
@@ -69,6 +82,12 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
+
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.download(url='XXX', dest='/tests/')
+```
 
 **2\. Machine.operations.unarchiver**
 ###### feature
@@ -81,6 +100,11 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | src | string | true | source |
 | dest | string | true | destination |
 
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.unarchiver(url='XXX', dest='/tests/')
+```
 
 ###### return
 
@@ -99,12 +123,17 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | src | string | true | source |
 | dest | string | true | destination |
 
-
 ###### return
 
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
+
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.move(src='~/test.py', dest='~/move/)
+```
 
 **4\. Machine.operations.remove**
 ###### feature
@@ -122,6 +151,12 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
+
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.move(src='~/test.py')
+```
 
 **5\. Machine.operations.create**
 ###### feature
@@ -141,6 +176,13 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | --- | --- | --- |
 | result | bool | execution status |
 
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.create(path='~/test.py', state='file')
+node.create(path='~/test', state='dir')
+```
+
 **6\. Machine.operations.shell**
 ###### feature
 > execute .sh file
@@ -157,6 +199,12 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
+
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.shell(command='cd ~/test')
+```
 
 **7\. Machine.operations.copy**
 ###### feature
@@ -176,6 +224,12 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | --- | --- | --- |
 | result | bool | execution status |
 
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.copy(src='~/test.py', dest='~/copy/test.py')
+```
+
 **8\. Machine.operations.fetch**
 ###### feature
 > copy files from remote machine to local machine
@@ -187,12 +241,17 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | src | string | true | remote path|
 | dest | string | true | local path |
 
-
 ###### return
 
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
+
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.fetch(src='~/test.py', dest='~/test/)
+```
 
 **9\. Machine.operations.pip**
 ###### feature
@@ -203,9 +262,16 @@ node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 | field | type | required | description |
 | --- | --- | --- | --- |
 | package | string | true | package name |
+| executable | string | true | pip version such as pip-3.3 |
 
 ###### return
 
 | field | type | description |
 | --- | --- | --- |
 | result | bool | execution status |
+
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.pip(package='ansible', executable='pip-3.3')
+```
