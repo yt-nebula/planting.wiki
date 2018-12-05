@@ -155,7 +155,7 @@
 
 **7\. Machine.operations.copy**
 ###### feature
-> copy files from local machine to remote machine
+> copy files
 
 ###### request
 
