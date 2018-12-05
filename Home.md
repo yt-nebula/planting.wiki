@@ -8,8 +8,13 @@
 | parameter | type | required | description |
 | --- | --- | --- | --- |
 | ip | string | true | host address |
-| user| string | true | user name |
+| remote_user| string | true | user name |
 | password| string | true | password |
+
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+```
 
 ### Machine.network
 **1\. Machine.process**
