@@ -296,14 +296,12 @@ node.pip(package='ansible', executable='pip-3.3')
 ###### example-1
 ```python
 node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+# infile.conf: {"a": {"b": 1}}
 node.jsoninfile(path='/root/infile.conf', keys=["a","b"], val=1)
-```
-######### output
-```python
-
 ```
 ###### example-2
 ```python
 node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+# infile.conf: {"a": [{"b": 1}]}
 node.jsoninfile(path='/root/infile.conf', keys=["a",0,"b"], val=1)
 ```
