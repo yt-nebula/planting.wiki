@@ -275,3 +275,26 @@ node.fetch(src='~/test.py', dest='~/test/)
 node = Machine(ip='XXX', remote_user='XXX', password='XXX')
 node.pip(package='ansible', executable='pip-3.3')
 ```
+**10\. Machine.operations.jsoninfile**
+###### feature
+> The function jsoninfile sets the KEYS in PATH to VALUE.
+
+###### request
+
+| field | type | required | description |
+| --- | --- | --- | --- |
+| path | string | true | file path |
+| keys | list | true | keys represent the position of val |
+| val | - | true | value to set |
+
+###### return
+
+| field | type | description |
+| --- | --- | --- |
+| result | bool | execution status |
+
+###### example
+```python
+node = Machine(ip='XXX', remote_user='XXX', password='XXX')
+node.jsoninfile(path='/root/infile.conf', keys=["a","b"], val=1)
+```
